@@ -1,0 +1,280 @@
+<!-- Qollab supplies the page shell, selected backend, and Python bridge. -->
+<div class="app-shell">
+  <section id="intro" class="intro-screen" aria-labelledby="intro-title">
+    <div class="intro-copy">
+      <p class="eyebrow">ONE BLACK HOLE · A QUANTUM RESCUE</p>
+      <h1 id="intro-title">Mira sent a secret into the dark.</h1>
+      <p class="intro-lede">Black holes can slowly give off radiation, raising a mystery: if one disappears, what happens to the information that fell inside? Quantum physics says information should be preserved, so understanding this puzzle may help connect gravity with quantum rules. Quantum circuits let us explore a small model of the mystery by tracking qubits, the basic units of quantum information.</p>
+      <p class="intro-context">In this model, Mira drops in one qubit; its state is the “secret,” not a written message. Bo saved early radiation and needs the new pieces you catch to try to rebuild it.</p>
+      <p class="intro-context intro-model">Each spark is one radiation qubit. You will replay the same mixing process with an old hole for Bo’s rescue and a young one for evaporation. This is a model, not a real black hole.</p>
+      <div class="intro-actions">
+        <button id="intro-drop" type="button" class="button-primary">Drop Mira’s secret <span aria-hidden="true">↘</span></button>
+        <button id="intro-continue" type="button" class="button-primary" hidden>Help Bo follow it <span aria-hidden="true">→</span></button>
+      </div>
+      <p id="intro-caption" class="intro-caption" role="status">Press the button to see the journey begin.</p>
+    </div>
+    <div id="intro-scene" class="intro-scene" aria-hidden="true">
+      <div class="scene-stars"></div>
+      <div class="scene-person scene-mira"><span class="person-icon">✦</span><span>MIRA</span></div>
+      <div class="scene-message"><span>◆</span><small>SECRET</small></div>
+      <div class="scene-hole"><span class="hole-ring"></span><span class="hole-core"></span></div>
+      <div class="scene-rays"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="scene-person scene-bo"><span class="person-icon">◌</span><span>BO</span></div>
+      <div class="scene-trail"><span>IN</span><span>SCRAMBLED</span><span>OUT</span></div>
+    </div>
+  </section>
+
+  <div id="game" class="game" hidden>
+    <header class="game-header">
+      <div><p class="eyebrow">MIRA’S SECRET · BO’S RESCUE</p><h1>One Black Hole<span class="title-period">.</span></h1></div>
+      <div class="header-goal"><span class="goal-orb" aria-hidden="true">◆</span><span>Follow the secret.<br>Find where it goes.</span></div>
+    </header>
+
+    <section class="journey" aria-label="Mission progress">
+      <div class="journey-top"><span class="eyebrow">YOUR MISSION</span><strong id="mission-count">0 / 4 clues found</strong></div>
+      <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+      <nav class="tabs" role="tablist" aria-label="Mission scenes">
+        <button type="button" role="tab" data-ch="1" aria-selected="true"><span class="tab-number">01</span><span>Catch the light</span><span class="tab-check" aria-hidden="true"></span></button>
+        <button type="button" role="tab" data-ch="2" aria-selected="false"><span class="tab-number">02</span><span>Release the light</span><span class="tab-check" aria-hidden="true"></span></button>
+        <button type="button" role="tab" data-ch="3" aria-selected="false"><span class="tab-number">03</span><span>Piece it together</span><span class="tab-check" aria-hidden="true"></span></button>
+        <button type="button" role="tab" data-ch="4" aria-selected="false"><span class="tab-number">04</span><span>Open the leak</span><span class="tab-check" aria-hidden="true"></span></button>
+      </nav>
+      <p id="mission-prompt" class="mission-prompt">Catch some of the newest light for Bo, then try to rebuild Mira’s secret.</p>
+    </section>
+
+    <details class="simulation-settings">
+      <summary>Change the simulation or inspect its run</summary>
+      <fieldset class="source">
+        <legend>Which conditions should this model show?</legend>
+        <label><input type="radio" name="src" value="ideal" checked> Clear · no added noise</label>
+        <label><input type="radio" name="src" value="forte-1"> Haze · gentle leak</label>
+        <label><input type="radio" name="src" value="aria-1"> Fog · stronger leak</label>
+        <label><input type="radio" name="src" value="live" id="src-live" disabled> This Qollab run</label>
+        <button id="rerun" type="button" disabled title="Only the built-in simulator allows another job in this Run">Run again</button>
+      </fieldset>
+      <p id="status" class="status" role="status">Simulation starting…</p>
+    </details>
+
+    <main>
+      <section class="chapter" data-ch="1" aria-labelledby="heading-1">
+        <div class="chapter-head"><p class="eyebrow">EXPERIMENT 01 · THE OLD BLACK HOLE</p><h2 id="heading-1">Catch the newest light.</h2>
+          <p class="lede">Can Bo rebuild Mira’s secret after the black hole mixes it up?</p></div>
+        <details class="origin-note"><summary>Learn more about the original</summary>
+          <div class="origin-body">
+            <p class="origin-label">Hayden–Preskill thought experiment · Yoshida–Kitaev decoder</p>
+            <p>Hayden and Preskill asked what happens if someone drops a quantum state into an old black hole past the halfway point, when radiation has carried away more than half its initial entropy—a measure tied to the hole’s possible internal states. Assume the hole follows <strong>unitary evolution</strong>, which preserves quantum information, and <strong>scrambles</strong>, which spreads that information across its qubits. An observer holding the <strong>early Hawking radiation</strong> could then combine it with a few newly emitted pieces to recover the input state.</p>
+            <ul class="origin-terms">
+              <li><strong>EPR or Bell pairs:</strong> maximally entangled qubit pairs. Here they stand for the old hole’s link to the early radiation Bo saved.</li>
+              <li><strong>Yoshida–Kitaev decoder:</strong> a recovery circuit using an entangled copy, <strong>U*</strong> (the complex-conjugate copy of the scrambling circuit U), and <strong>Bell-basis measurements</strong>. <strong>Postselection</strong> keeps only runs with the needed measurement result.</li>
+              <li><strong>Fidelity:</strong> how closely Bo’s output matches Mira’s input. A score of 1 is perfect; above 2/3 beats the classical strategy used as a benchmark here.</li>
+            </ul>
+            <p class="origin-model">Our 13-qubit circuit tests six input states and lets you change which fresh radiation qubits Bo catches. It models the thought experiment; it does not create a black hole.</p>
+            <p class="origin-sources">Read the original work: <a href="https://arxiv.org/abs/0708.4025" target="_blank" rel="noopener noreferrer">Hayden–Preskill</a> · <a href="https://arxiv.org/abs/1710.03363" target="_blank" rel="noopener noreferrer">Yoshida–Kitaev</a>.</p>
+          </div>
+        </details>
+        <div class="explain-pair">
+          <div class="explain-card"><span>WHAT HAPPENS</span><p>The hole mixes Mira’s quantum state with its own. The secret’s pattern spreads across many parts of the system, so one fresh piece of radiation tells Bo very little.</p></div>
+          <div class="explain-card"><span>HOW THIS TEST WORKS</span><p>Bo already holds early radiation linked to the old hole. His recovery circuit combines that with the new pieces you catch. Its score says how closely the recovered state matches Mira’s.</p></div>
+        </div>
+        <div class="lab-grid">
+          <div class="stage story-stage">
+            <div class="stage-heading"><span>MIRA’S SECRET</span><span>before → after</span></div>
+            <canvas id="diary" width="620" height="200" aria-label="Colored quantum states gather into the black hole and reappear when Bo runs his recovery circuit"></canvas>
+            <p class="stage-caption">The colors stand for several test versions of the secret. A faded return means Bo recovered it less reliably.</p>
+          </div>
+          <div class="workbench">
+            <p class="step-label">YOUR MOVE · FILL BO’S TRAY</p>
+            <p class="question">How much fresh light should Bo catch?</p>
+            <p class="micro-hint">Tap a group, or drag it into Bo’s tray.</p>
+            <div id="catch-bank" class="catch-bank" aria-label="Choose light for Bo’s tray">
+              <button type="button" data-catch="1" aria-pressed="false"><span class="catch-orbs">✦</span><strong>One piece</strong><small>newest light</small></button>
+              <button type="button" data-catch="1,2" aria-pressed="true"><span class="catch-orbs">✦ ✦</span><strong>Two pieces</strong><small>newest light</small></button>
+              <button type="button" data-catch="1,2,3" aria-pressed="false"><span class="catch-orbs">✦ ✦ ✦</span><strong>Three pieces</strong><small>newest light</small></button>
+              <button type="button" data-catch="6" aria-pressed="false"><span class="catch-orbs muted-orb">✧</span><strong>Wrong piece</strong><small>test the difference</small></button>
+            </div>
+            <div id="catch-tray" class="catch-tray" aria-live="polite" aria-label="Bo’s tray. Drop a group of light here"><span>BO’S TRAY</span><strong>✦ ✦</strong></div>
+            <button id="throw" type="button" class="button-primary action-button">Run Bo’s recovery <span aria-hidden="true">→</span></button>
+            <p id="decoder-feedback" class="feedback" role="status">Pick what Bo catches, then run his recovery.</p>
+          </div>
+        </div>
+        <div id="decoder-result" class="story-result" hidden>
+          <div class="clue-symbol" aria-hidden="true">01</div><div><strong id="decoder-plain">Bo can rebuild the secret.</strong><p id="decoder-meaning">Fresh light and light he saved earlier work together.</p></div>
+        </div>
+        <details class="science-note"><summary>Open Bo’s notebook · precise measurements</summary>
+          <p>“Recovery score” is average fidelity for six test input states. Above 2/3 beats the best classical measure-and-prepare strategy used here. Bo’s early light is part of the decoder. This is a circuit model of the Hayden–Preskill thought experiment.</p>
+          <div class="readout">
+            <div><span class="k">Recovery fidelity · classical limit 0.667</span><strong id="r-F">–</strong></div>
+            <div><span class="k">Successful decoding event rate</span><strong id="r-P">–</strong></div>
+            <div><span class="k">Evidence source</span><strong id="r-src1">–</strong></div>
+          </div>
+        </details>
+        <div class="chapter-footer"><span>Try the wrong piece too. It is a useful check.</span><button type="button" data-next="2" disabled>Next scene <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <section class="chapter" data-ch="2" aria-labelledby="heading-2" hidden>
+        <div class="chapter-head"><p class="eyebrow">EXPERIMENT 02 · THE YOUNG BLACK HOLE</p><h2 id="heading-2">Release the light, piece by piece.</h2>
+          <p class="lede">Where does the pattern go as a young black hole empties?</p></div>
+        <details class="origin-note"><summary>Learn more about the original</summary>
+          <div class="origin-body">
+            <p class="origin-label">Don Page’s entropy argument</p>
+            <p>Page studied the <strong>entropy of a subsystem</strong>: how mixed one part of a larger, pure quantum state looks when viewed alone. Applied to a black hole that evaporates by <strong>unitary evolution</strong>, the idea predicts that the entanglement entropy of its <strong>Hawking radiation</strong> rises while most of the hole remains, then falls after the radiation becomes the larger part. The turn is called the <strong>Page time</strong>.</p>
+            <ul class="origin-terms">
+              <li><strong>Pure state and unitarity:</strong> the complete system has a definite quantum state, and its evolution preserves information even when one part looks mixed.</li>
+              <li><strong>Von Neumann entropy:</strong> Page’s original measure of how mixed the radiation is. Our white line uses <strong>second Rényi entropy</strong>, S₂(R) = −log₂ Tr(ρ<sub>R</sub>²), a related measure built from the radiation’s purity.</li>
+              <li><strong>Reference qubit N:</strong> a qubit entangled with Mira’s input and kept outside. The red line is <strong>second Rényi mutual information</strong> I₂(N:R), a measure of its correlation with radiation R.</li>
+            </ul>
+            <p class="origin-model">Our seven-qubit replay emits one qubit per tap. The live simulator estimates purity from randomized measurement bases and repeated shots. Because N remains outside, the clear model’s white line ends at one bit, not zero.</p>
+            <p class="origin-sources">Read Page’s papers: <a href="https://arxiv.org/abs/gr-qc/9305007" target="_blank" rel="noopener noreferrer">subsystem entropy</a> · <a href="https://arxiv.org/abs/hep-th/9306083" target="_blank" rel="noopener noreferrer">black-hole radiation</a>.</p>
+          </div>
+        </details>
+        <div class="explain-pair">
+          <div class="explain-card"><span>WHAT HAPPENS</span><p>Each tap moves one qubit from the hole into the released radiation. The hole shrinks as the collection outside grows. We repeat the same mixing process at every step.</p></div>
+          <div class="explain-card"><span>HOW TO READ THE TRAIL</span><p>The white line measures how mixed the released light looks by itself; physicists call this entropy. It is not brightness or heat. The red line measures its link to Mira’s secret. In the clear model, the white line rises, then turns down.</p></div>
+        </div>
+        <div class="lab-grid">
+          <div class="workbench">
+            <p class="step-label">YOUR MOVE · TAP THE HOLE</p>
+            <div class="emission-scene">
+              <button id="emit" type="button" class="emit-hole" aria-label="Release the next piece of light"><span>RELEASE<br>LIGHT</span></button>
+              <div id="emission-track" class="emission-track" aria-label="Six possible emitted pieces">
+                <span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+              </div>
+            </div>
+            <div class="step-display"><strong id="page-stage-number">0 / 6</strong><span>pieces released</span></div>
+            <p id="page-stage-fact" class="stage-fact">No light has escaped yet. Tap the hole to begin.</p>
+            <p id="page-feedback" class="feedback" role="status">Each tap releases one piece and adds it to the trail.</p>
+            <div class="action-row"><button id="reset-emission" type="button">Start this replay over</button></div>
+          </div>
+          <div class="stage">
+            <div class="stage-heading"><span>THE LIGHT’S TRAIL</span><span>tap chart to revisit a moment</span></div>
+            <canvas id="page" width="680" height="340" aria-label="How mixed the released light looks and how strongly it carries Mira’s secret after each release"></canvas>
+            <p class="stage-caption"><span class="legend-white">●</span> How mixed the light looks. <span class="legend-red">●</span> How much of Mira’s secret it carries. The points appear as you release light.</p>
+          </div>
+        </div>
+        <div id="page-result" class="story-result" hidden><div class="clue-symbol" aria-hidden="true">02</div><div><strong>The trail turns around.</strong><p>At first each new piece makes the light look more mixed. Later, the pattern starts to come back as the secret spreads into the light.</p></div></div>
+        <details class="science-note"><summary>Open Bo’s notebook · the curve and control</summary>
+          <p>The white line is second Rényi entropy of the radiation. It peaks near the midpoint in this finite model. The red line is second Rényi mutual information with Mira’s reference qubit. The grey comparison below removes scrambling.</p>
+          <label class="control-toggle"><input type="checkbox" id="control"> Show the version without scrambling</label>
+          <div class="readout">
+            <div><span class="k">Radiation entropy at the peak</span><strong id="r-peak">–</strong></div>
+            <div><span class="k">Secret signal after six releases</span><strong id="r-i6">–</strong></div>
+            <div><span class="k">Purity gap after six releases</span><strong id="r-gap">–</strong></div>
+            <div><span class="k">Evidence source</span><strong id="r-src2">–</strong></div>
+          </div>
+        </details>
+        <div class="chapter-footer"><span>Six releases finish this replay.</span><button type="button" data-next="3" disabled>Next scene <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <section class="chapter" data-ch="3" aria-labelledby="heading-3" hidden>
+        <div class="chapter-head"><p class="eyebrow">EXPERIMENT 03 · BO’S SCANNER</p><h2 id="heading-3">Piece the light together.</h2>
+          <p class="lede">Does the secret sit in one piece of radiation, or in how the pieces fit together?</p></div>
+        <details class="origin-note"><summary>Learn more about the original</summary>
+          <div class="origin-body">
+            <p class="origin-label">A closer look at Hayden–Preskill information recovery</p>
+            <p>Hayden and Preskill showed how <strong>scrambling</strong> can spread a newly added quantum state across many outgoing pieces. This resembles a <strong>quantum error-correcting code</strong>: information can survive even when individual pieces reveal little. Their paper did not include Bo’s scanner; comparing groups of radiation is our way to make that spreading visible.</p>
+            <ul class="origin-terms">
+              <li><strong>Reference qubit N:</strong> a partner initially joined to Mira’s input by a Bell pair. It stays outside, so we can track where the input’s correlations go.</li>
+              <li><strong>Radiation subset S:</strong> any group you place in the scanner. We compute <strong>second Rényi mutual information</strong>, I₂(N:S) = S₂(N) + S₂(S) − S₂(NS), to compare its link with N.</li>
+              <li><strong>Full signal:</strong> I₂ = 2 for a one-qubit input fully entangled with its reference. That number describes quantum correlation; it is not two readable message bits.</li>
+            </ul>
+            <p class="origin-model">The scanner checks every possible group of the six emitted qubits in the exact model. Sampled readings can wander above 2 or below zero; this Rényi-2 formula can also be slightly negative for some groups.</p>
+            <p class="origin-sources">Read the basis for this test: <a href="https://arxiv.org/abs/0708.4025" target="_blank" rel="noopener noreferrer">Hayden–Preskill</a>.</p>
+          </div>
+        </details>
+        <div class="explain-pair">
+          <div class="explain-card"><span>WHAT HAPPENS</span><p>A single piece can look random even when several pieces share a clear pattern. That shared relationship is a correlation. Add sparks to see the pattern become detectable.</p></div>
+          <div class="explain-card"><span>HOW THIS TEST WORKS</span><p>Before the replay, Mira’s secret is linked to a separate test qubit kept outside. The scanner compares your chosen radiation with that partner. A higher score means a stronger link; 2 is the full signal in this exact model.</p></div>
+        </div>
+        <div class="map-lab">
+          <div class="detector">
+            <p class="step-label">YOUR MOVE · BUILD A GROUP</p>
+            <div id="radiation-chips" class="radiation-chips" aria-label="Escaped light pieces"></div>
+            <div id="scanner-target" class="scanner-target" aria-label="Bo’s scanner. Drop light pieces here"><span>BO’S SCANNER</span><strong id="scanner-pieces">Drop or tap a spark</strong></div>
+            <div class="action-row"><button id="select-all" type="button">Gather all six</button><button id="clear-selection" type="button">Empty scanner</button></div>
+            <div class="detector-meter"><span>Clue signal · 2 is the exact maximum</span><strong id="selected-info">0.00</strong><div class="meter-track"><span id="selected-fill"></span></div></div>
+            <p id="selection-note" class="feedback" role="status">Start with one spark. Then gather all six.</p>
+          </div>
+          <div class="stage scanner-stage" aria-hidden="true"><div class="scanner-illustration"><div class="scanner-core">◆</div><div class="scanner-ring scanner-ring-one"></div><div class="scanner-ring scanner-ring-two"></div><div class="scanner-sparks"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p id="scanner-story">Add a spark to start looking for the pattern.</p></div>
+        </div>
+        <div id="map-result" class="story-result" hidden><div class="clue-symbol" aria-hidden="true">03</div><div><strong>The pieces work together.</strong><p>One piece has only a weak link to Mira’s secret. When Bo groups the released pieces, their shared quantum pattern gives a much stronger signal. The secret is spread across the radiation.</p></div></div>
+        <details class="science-note"><summary>Open Bo’s notebook · all possible groups</summary>
+          <p>Move to an earlier moment, then inspect each possible group. The score is second Rényi mutual information with a reference qubit linked to Mira’s secret. Its exact maximum is 2 bits for this one-qubit test; it is not two ordinary message bits. Finite-shot estimates can overshoot 2 or dip below zero. The Rényi-2 definition can also give small negative values for some groups.</p>
+          <div class="range-line"><label for="mapk">Pieces released <strong id="mapk-v">6</strong></label><input type="range" id="mapk" min="1" max="6" value="6"></div>
+          <label class="control-toggle"><input type="checkbox" id="measured"> Use sampled data where available</label>
+          <canvas id="map" width="680" height="330" aria-label="Information found in every group of released light"></canvas>
+        </details>
+        <div class="chapter-footer"><span>Compare one spark with all six to find this clue.</span><button type="button" data-next="4" disabled>Next scene <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <section class="chapter" data-ch="4" aria-labelledby="heading-4" hidden>
+        <div class="chapter-head"><p class="eyebrow">EXPERIMENT 04 · THE WORLD OUTSIDE</p><h2 id="heading-4">Open the side channel.</h2>
+          <p class="lede">If the black hole also touches its surroundings, do they learn Mira’s secret?</p></div>
+        <details class="origin-note"><summary>Learn more about the original</summary>
+          <div class="origin-body">
+            <p class="origin-label">An extension of the Page and Hayden–Preskill questions</p>
+            <p>Hayden–Preskill gives the observer control over the radiation; Page’s argument treats the complete evolving system as pure. We added an <strong>environment E</strong>—surroundings that can interact with the modeled hole but are not collected as radiation. This is our open-system test, not a separate original black-hole experiment.</p>
+            <ul class="origin-terms">
+              <li><strong>Partial SWAP:</strong> a reversible quantum gate that mixes a hole qubit with an environment qubit. Each environment qubit begins in a <strong>Bell pair</strong> with a purifier, so the combined 19-qubit state stays pure.</li>
+              <li><strong>Depolarizing noise:</strong> when those outside qubits are ignored, the hole’s qubit looks partly randomized. Haze and fog set two strengths of this modeled noise.</li>
+              <li><strong>Two measurements:</strong> <strong>Rényi-2 entropy</strong> S₂(R) and S₂(E) measure mixedness; <strong>Rényi-2 mutual information</strong> I₂(N:R) and I₂(N:E) measure each side’s link to Mira’s reference qubit N.</li>
+            </ul>
+            <p class="origin-model">The leak is an explicit quantum circuit, not proof that real black holes lose information this way. It tests why a mixed-looking radiation state does not, by itself, reveal where the secret went.</p>
+            <p class="origin-sources">Read the foundations: <a href="https://arxiv.org/abs/gr-qc/9305007" target="_blank" rel="noopener noreferrer">Page</a> · <a href="https://arxiv.org/abs/0708.4025" target="_blank" rel="noopener noreferrer">Hayden–Preskill</a>.</p>
+          </div>
+        </details>
+        <div class="explain-pair">
+          <div class="explain-card"><span>WHAT HAPPENS</span><p>Noise here means unwanted contact with an outside system. The model adds extra qubits for those surroundings, allowing some of the hole’s connections to leak into them.</p></div>
+          <div class="explain-card"><span>HOW TO READ THE RESULT</span><p>“Mixing” asks how uncertain the released light looks alone. “Secret signal” asks how strongly each side is linked to Mira’s secret. Those are different questions: the outside can add mixing while learning little of the secret in this model.</p></div>
+        </div>
+        <div class="lab-grid">
+          <div class="workbench">
+            <p class="step-label">YOUR MOVE · SET THE LEAK</p>
+            <p class="question">How strongly should the surroundings touch the system?</p>
+            <div class="choice-buttons weather-buttons">
+              <button type="button" data-weather="forte-1" aria-pressed="false">◌ Gentle haze</button>
+              <button type="button" data-weather="aria-1" aria-pressed="false">◌ Thick fog</button>
+            </div>
+            <div class="leak-illustration" aria-hidden="true"><span class="leak-hole">●</span><span class="leak-stream">✦ · · ·</span><span class="leak-world">OUTSIDE</span></div>
+            <button id="open-hatch" type="button" class="button-primary action-button">Open the side channel <span aria-hidden="true">→</span></button>
+            <p id="environment-feedback" class="feedback" role="status">Choose gentle haze or thick fog, then open the side channel.</p>
+          </div>
+          <div id="env-reveal" class="stage env-reveal" hidden>
+            <div class="stage-heading"><span>WHERE DID THE SECRET GO?</span><span>radiation ↔ outside</span></div>
+            <canvas id="env" width="680" height="330" aria-label="How much of Mira’s secret and how much mixing are in the released light and surroundings"></canvas>
+            <div class="row"><label for="envk">Moment <strong id="envk-v">6</strong> of 6</label><input type="range" id="envk" min="1" max="6" value="6"><button id="play" type="button">Watch it unfold</button></div>
+            <p class="stage-caption" id="env-note"></p>
+          </div>
+          <div id="env-locked" class="stage stage-locked"><div class="lock-icon" aria-hidden="true">◌</div><strong>Side channel closed</strong><p>Set the leak, then open it to follow what reaches the surroundings.</p></div>
+        </div>
+        <div id="env-result" class="story-result" hidden><div class="clue-symbol" aria-hidden="true">04</div><div><strong>Mixing is not the whole story.</strong><p>Contact with the surroundings makes the released light look more mixed. In this model, the surroundings still have only a weak link to Mira’s secret, while the radiation keeps a stronger one.</p></div></div>
+        <details id="env-advanced" class="science-note advanced" hidden><summary>Open Bo’s notebook · exact and sampled checks</summary>
+          <p class="note">This optional 19-qubit calculation runs in the browser. It does not send a second job to the Qollab backend.</p>
+          <div class="environment-check">
+            <button id="check-env" type="button" disabled>Recompute exact environment</button>
+            <span id="env-status" role="status">Choose haze or fog to run the exact check.</span>
+            <div id="env-results" aria-live="polite"></div>
+            <div class="environment-sample">
+              <button id="sample-env" type="button" disabled>Sample randomized measurements</button>
+              <span id="sample-env-status" role="status">50 random settings × 200 shots at three moments.</span>
+              <div id="sample-env-results" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="chapter-footer"><span>This model shows where mixing and secret information go.</span><button type="button" id="show-finale" disabled>See what you found <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <section id="finale" class="finale" aria-labelledby="finale-title" hidden>
+        <p class="eyebrow">ALL FOUR CLUES FOUND</p><h2 id="finale-title">The secret hid in the pattern.</h2>
+        <p>Bo rebuilt Mira’s secret using new light together with the light he saved earlier. In the clear young-hole replay, the light first looked more mixed, then less. Added noise can blur that turn even while the secret signal survives. One spark told little; the group held the clue. In this model, the outside world made the light messier while learning little of Mira’s secret.</p>
+        <p class="finale-limit">These are results from a small, controlled quantum model. They help us study ideas about black holes; they are not a measurement of a real black hole.</p>
+        <div class="finale-metrics"><div><span>Bo’s recovery score · last try</span><strong id="final-fidelity">–</strong></div><div><span id="final-light-label">Secret signal in light · leak test</span><strong id="final-radiation">–</strong></div><div><span id="final-outside-label">Secret signal outside · leak test</span><strong id="final-environment">–</strong></div></div>
+        <button id="revisit" type="button">Play the scenes again <span aria-hidden="true">↺</span></button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Model lines and side-channel values are predictions; sampled points are finite-shot simulator results. Haze and fog approximate legacy IonQ noise settings. Current remote models can differ.</p>
+      <p>Ideas behind this model: <a href="https://arxiv.org/abs/0708.4025" target="_blank" rel="noopener noreferrer">Hayden–Preskill</a> · <a href="https://arxiv.org/abs/gr-qc/9305007" target="_blank" rel="noopener noreferrer">Page</a> · <a href="https://arxiv.org/abs/1710.03363" target="_blank" rel="noopener noreferrer">Yoshida–Kitaev</a>.</p>
+    </footer>
+  </div>
+</div>
